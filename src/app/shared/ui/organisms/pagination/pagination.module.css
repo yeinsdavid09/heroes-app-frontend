@@ -1,0 +1,8 @@
+@reference '../../../../../index.css';
+
+.mainContainer {
+	@apply flex
+	items-center
+	justify-center
+	space-x-2;
+}

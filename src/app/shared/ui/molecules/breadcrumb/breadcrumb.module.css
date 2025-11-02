@@ -1,0 +1,14 @@
+@reference '../../../../../index.css';
+
+.mainContainer {
+	@apply py-4;
+	.__wrapper {
+		@apply flex
+		items-center
+		justify-center
+		gap-2;
+		.__last {
+			@apply font-medium;
+		}
+	}
+}
