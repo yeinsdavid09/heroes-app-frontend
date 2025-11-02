@@ -1,0 +1,196 @@
+@reference '../../../../../../../../index.css';
+
+.mainContainer {
+	@apply overflow-hidden
+	hover:shadow-xl
+	transition-all
+	duration-300
+	hover:-translate-y-1
+	bg-linear-to-br
+	from-white
+	to-gray-50;
+
+	.__media {
+		@apply relative
+		h-64
+		overflow-hidden;
+
+		.__img {
+			@apply object-cover
+			transition-all
+			duration-500
+			group-hover:scale-110;
+		}
+
+		.__status {
+			@apply absolute
+			top-3
+			left-3
+			flex
+			items-center
+			gap-2;
+
+			.__statusDot {
+				@apply w-3
+				h-3
+				rounded-full
+				bg-green-500;
+			}
+
+			.__statusBadge {
+				@apply text-xs
+				bg-white/90
+				text-gray-700;
+			}
+		}
+
+		.__universeBadgeDc {
+			@apply absolute
+			top-3
+			right-3
+			text-xs
+			bg-blue-600
+			text-white;
+		}
+
+		.__universeBadgeMarvel {
+			@apply absolute
+			top-3
+			right-3
+			text-xs
+			bg-red-600
+			text-white;
+		}
+
+		.__favBtn {
+			@apply absolute
+			bottom-3
+			right-3
+			bg-white/90
+			hover:bg-white;
+		}
+
+		.__viewBtn {
+			@apply absolute
+			bottom-3
+			left-3
+			bg-white/90
+			hover:bg-white
+			opacity-0
+			group-hover:opacity-100
+			transition-opacity;
+		}
+	}
+
+	.__cardHeader {
+		@apply pb-3;
+
+		.__titleRow {
+			@apply flex
+			justify-between
+			items-start;
+
+			.__titleCol {
+				@apply space-y-1;
+
+				.__cardTitle {
+					@apply font-bold
+					text-lg
+					leading-tight;
+				}
+
+				.__cardSubtitle {
+					@apply text-sm
+					text-gray-600;
+				}
+			}
+
+			.__badgeHero {
+				@apply text-xs
+				bg-green-100
+				text-green-800
+				border-green-200;
+			}
+
+			.__badgeAntiHero {
+				@apply text-xs
+				bg-yellow-100
+				text-yellow-800
+				border-yellow-200;
+			}
+		}
+
+		.__badgeTiny {
+			@apply w-fit
+			text-xs;
+		}
+	}
+
+	.__cardContent {
+		@apply space-y-4;
+
+		.__desc {
+			@apply text-sm
+			text-gray-600
+			line-clamp-2;
+		}
+
+		.__statsGrid2 {
+			@apply grid
+			grid-cols-2
+			gap-3;
+
+			.__statBlock {
+				@apply space-y-1;
+
+				.__statRow {
+					@apply flex
+					items-center
+					gap-1;
+
+					.__statLabel {
+						@apply text-xs
+						font-medium;
+					}
+				}
+
+				.__progressThin {
+					@apply h-2;
+				}
+			}
+		}
+
+		.__powers {
+			@apply space-y-2;
+
+			.__powersTitle {
+				@apply font-medium
+				text-sm;
+			}
+
+			.__chips {
+				@apply flex
+				flex-wrap
+				gap-1;
+
+				.__chip {
+					@apply text-xs
+					border;
+				}
+
+				.__chipMore {
+					@apply text-xs
+					bg-gray-100
+					border;
+				}
+			}
+		}
+
+		.__metaSmall {
+			@apply text-xs
+			text-gray-500
+			pt-2
+			border-t;
+		}
+	}
+}

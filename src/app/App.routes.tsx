@@ -1,0 +1,35 @@
+import { lazy } from 'react';
+import { createBrowserRouter, Navigate } from 'react-router';
+
+//* Components
+import { LayoutPage } from './modules/layout/base/presentation/page/layout.page';
+
+//* Lazy loading
+const LazyHomePage = lazy(() => import('@home/base/presentation/pages/home/home.page'));
+const LazySearchPage = lazy(() => import('@home/base/presentation/pages/search/search.page'));
+
+export const appRoutes = createBrowserRouter([
+	{
+		path: '/',
+		element: <LayoutPage />,
+		children: [
+			{
+				path: '/',
+				element: (
+					<Navigate
+						to={'home'}
+						replace
+					/>
+				),
+			},
+			{
+				path: 'home',
+				element: <LazyHomePage />,
+			},
+			{
+				path: 'search',
+				element: <LazySearchPage />,
+			},
+		],
+	},
+]);

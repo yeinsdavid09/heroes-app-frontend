@@ -1,0 +1,16 @@
+@reference '../../../../../../../index.css';
+
+.mainContainer {
+	.__item {
+		@apply px-2
+		py-1
+		mr-1
+		rounded-lg
+		transition-colors
+		cursor-pointer;
+
+		&.__active {
+			@apply bg-slate-200;
+		}
+	}
+}

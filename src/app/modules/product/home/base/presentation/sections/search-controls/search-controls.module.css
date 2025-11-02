@@ -1,0 +1,137 @@
+@reference '../../../../../../../../index.css';
+
+.mainContainer {
+	.__controls {
+		@apply flex
+				flex-col
+				lg:flex-row
+				gap-4
+				mb-8;
+
+		.__searchWrapper {
+			@apply relative
+					flex-1;
+
+			.__searchInput {
+				@apply pl-12
+						h-12
+						text-lg;
+			}
+		}
+
+		.__actions {
+			@apply flex
+					gap-2;
+
+			.__btnOutlineLg {
+				@apply h-12
+						bg-transparent;
+			}
+
+			.__btnSquareLg {
+				@apply h-12;
+			}
+
+			.__btnPrimaryLg {
+				@apply h-12;
+			}
+		}
+	}
+	.__advanced {
+		@apply bg-white
+				rounded-lg
+				p-6
+				mb-8
+				shadow-sm
+				border;
+
+		.__advancedHeader {
+			@apply flex
+					justify-between
+					items-center
+					mb-4;
+
+			.__advancedTitle {
+				@apply text-lg
+						font-semibold;
+			}
+		}
+
+		.__advancedGrid {
+			@apply grid
+					grid-cols-1
+					md:grid-cols-2
+					lg:grid-cols-4
+					gap-4;
+
+			.__field {
+				@apply space-y-2;
+
+				.__fieldLabel {
+					@apply text-sm
+							font-medium;
+				}
+
+				.__fieldPseudoSelect {
+					@apply h-10
+							w-full
+							rounded-md
+							border
+							border-input
+							bg-background
+							px-3
+							py-2
+							text-sm;
+				}
+			}
+		}
+
+		.__slider {
+			@apply mt-4;
+
+			.__sliderLabel {
+				@apply text-sm
+						font-medium;
+			}
+
+			.__sliderTrackWrap {
+				@apply relative
+						flex
+						w-full
+						touch-none
+						select-none
+						items-center
+						mt-2;
+
+				.__sliderTrack {
+					@apply relative
+							h-2
+							w-full
+							grow
+							overflow-hidden
+							rounded-full
+							bg-secondary;
+
+					.__sliderFill {
+						@apply absolute
+								h-full
+								bg-primary;
+						width: 0%;
+					}
+				}
+
+				.__sliderThumb {
+					@apply block
+							h-5
+							w-5
+							rounded-full
+							border-2
+							border-primary
+							bg-background
+							ring-offset-background
+							transition-colors;
+				}
+			}
+		}
+	}
+}

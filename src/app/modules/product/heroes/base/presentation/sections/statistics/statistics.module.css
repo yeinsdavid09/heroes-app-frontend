@@ -1,0 +1,40 @@
+@reference '../../../../../../../../index.css';
+
+.mainContainer {
+	@apply grid
+	grid-cols-2
+	md:grid-cols-4
+	gap-4
+	mb-8;
+
+	.__number {
+		@apply text-2xl
+		font-bold;
+	}
+
+	.__badges {
+		@apply flex
+		gap-1
+		mt-2;
+
+		.__badgeXs {
+			@apply text-xs;
+		}
+	}
+
+	.__favNumber {
+		@apply text-2xl
+		font-bold
+		text-red-600;
+	}
+
+	.__mutedXs {
+		@apply text-xs
+		text-muted-foreground;
+	}
+
+	.__labelLg {
+		@apply text-lg
+		font-bold;
+	}
+}

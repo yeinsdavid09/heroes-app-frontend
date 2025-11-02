@@ -1,0 +1,15 @@
+@reference '../../../../../../index.css';
+
+.mainContainer {
+	@apply min-h-screen
+  bg-linear-to-br
+  from-slate-50
+  via-blue-50
+  to-purple-50;
+
+	.__wrapper {
+		@apply max-w-7xl
+    mx-auto
+    p-6;
+	}
+}

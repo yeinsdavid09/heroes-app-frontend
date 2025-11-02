@@ -1,0 +1,19 @@
+@reference '../../../../../../../../index.css';
+
+.mainContainer {
+	.__tabs {
+		@apply mb-8;
+
+		.__list {
+			@apply grid
+			w-full
+			grid-cols-4;
+
+			.__withIcon {
+				@apply flex
+				items-center
+				gap-2;
+			}
+		}
+	}
+}
