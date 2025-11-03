@@ -1,3 +1,8 @@
+//* Interfaces
+import type { Pagination } from '@shared/ui/organisms/pagination/pagination.interfaces';
+
+//#region --------------------------------- Models ---------------------------------
+
 export interface Hero {
 	id: string;
 	name: string;
@@ -17,8 +22,22 @@ export interface Hero {
 	universe: string;
 }
 
+export interface GetAllHeroes extends Pagination {
+	category?: string;
+}
+
 export interface FindAllHeroes {
 	total: number;
 	pages: number;
 	heroes: Hero[];
 }
+
+export interface FindSummaryHeroes {
+	totalHeroes: number;
+	strongestHero: Hero;
+	smartestHero: Hero;
+	heroCount: number;
+	villainCount: number;
+}
+
+//#endregion

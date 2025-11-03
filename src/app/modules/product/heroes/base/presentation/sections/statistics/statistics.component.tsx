@@ -1,17 +1,23 @@
 //* Styles
 import style from './statistics.module.css';
 
-//* Interfaces
-import type { StatisticsProps } from './statistics.interfaces';
+//* Services
+import { useFindSummaryHeroesUseCase } from '../../hooks/http/http-petitions.hooks';
 
-//* Components;
+//* Components
 import { Badge } from '@/components/ui/badge';
+import { StatisticsCard } from '../../components/statistics-card/statistics-card.component';
 
 //* Icons
 import { Heart, Trophy, Users, Zap } from 'lucide-react';
-import { StatisticsCard } from '../../components/statistics-card/statistics-card.component';
 
-export const Statistics = ({}: StatisticsProps) => {
+export const Statistics = () => {
+	//#region --------------------------------- Methods ---------------------------------
+
+	const { data: summaryData } = useFindSummaryHeroesUseCase();
+
+	//#endregion
+
 	//#region --------------------------------- Return ---------------------------------
 
 	return (
@@ -19,17 +25,17 @@ export const Statistics = ({}: StatisticsProps) => {
 			<StatisticsCard
 				title="Total Characters"
 				icon={<Users className="h-4 w-4 text-muted-foreground" />}>
-				<div className={style.__number}>16</div>
+				<div className={style.__number}>{summaryData?.totalHeroes}</div>
 				<div className={style.__badges}>
 					<Badge
 						variant="secondary"
 						className={style.__badgeXs}>
-						12 Heroes
+						{summaryData?.heroCount} Heroes
 					</Badge>
 					<Badge
 						variant="destructive"
 						className={style.__badgeXs}>
-						2 Villains
+						{summaryData?.villainCount} Villains
 					</Badge>
 				</div>
 			</StatisticsCard>
@@ -42,14 +48,14 @@ export const Statistics = ({}: StatisticsProps) => {
 			<StatisticsCard
 				title="Strongest"
 				icon={<Zap className="h-4 w-4 text-muted-foreground" />}>
-				<div className={style.__labelLg}>Superman</div>
-				<p className={style.__mutedXs}>Strength: 10/10</p>
+				<div className={style.__labelLg}>{summaryData?.strongestHero.alias}</div>
+				<p className={style.__mutedXs}>Strength: {summaryData?.strongestHero.strength}/100</p>
 			</StatisticsCard>
 			<StatisticsCard
 				title="Smartest"
 				icon={<Trophy className="h-4 w-4 text-muted-foreground" />}>
-				<div className={style.__labelLg}>Batman</div>
-				<p className={style.__mutedXs}>Intelligence: 10/10</p>
+				<div className={style.__labelLg}>{summaryData?.smartestHero.alias}</div>
+				<p className={style.__mutedXs}>Intelligence: {summaryData?.smartestHero.intelligence}/100</p>
 			</StatisticsCard>
 		</article>
 	);

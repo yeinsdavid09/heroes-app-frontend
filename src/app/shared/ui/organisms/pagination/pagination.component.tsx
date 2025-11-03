@@ -10,10 +10,18 @@ import { Button } from '@/components/ui/button';
 //* Icons
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export const Pagination = ({ totalPages }: PaginationProps) => {
-	//#region --------------------------------- Variables ---------------------------------
+export const Pagination = ({ currentPage, totalPages, onClick }: PaginationProps) => {
+	//#region --------------------------------- Methods ---------------------------------
 
-	const currentPage: number = 2;
+	const previousClick = () => {
+		if (currentPage === 1) return;
+		onClick(currentPage - 1);
+	};
+
+	const nextClick = () => {
+		if (currentPage === totalPages) return;
+		onClick(currentPage + 1);
+	};
 
 	//#endregion
 
@@ -24,8 +32,9 @@ export const Pagination = ({ totalPages }: PaginationProps) => {
 			<Button
 				variant="outline"
 				size="sm"
-				disabled
-				className={style.__pageBtn}>
+				disabled={currentPage === 1}
+				className={style.__pageBtn}
+				onClick={previousClick}>
 				<ChevronLeft className="h-4 w-4" />
 				Previous
 			</Button>
@@ -34,14 +43,17 @@ export const Pagination = ({ totalPages }: PaginationProps) => {
 					key={index}
 					variant={currentPage === index + 1 ? 'default' : 'outline'}
 					size="sm"
-					className={style.__pageBtn}>
+					className={style.__pageBtn}
+					onClick={() => onClick(index + 1)}>
 					{index + 1}
 				</Button>
 			))}
 			<Button
 				variant="outline"
 				size="sm"
-				className={style.__pageBtn}>
+				disabled={currentPage === totalPages}
+				className={style.__pageBtn}
+				onClick={nextClick}>
 				Next
 				<ChevronRight className="h-4 w-4" />
 			</Button>

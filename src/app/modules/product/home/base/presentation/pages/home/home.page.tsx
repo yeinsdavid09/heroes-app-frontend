@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-
 //* Styles
 import style from './home.module.css';
 
 //* Services
-import { findAllHeroesUseCase } from '@heroes/base/application/use-cases/find-all/find-all.use-case';
+import {
+	useFindAllHeroesUseCase,
+	useFindSummaryHeroesUseCase,
+} from '@heroes/base/presentation/hooks/http/http-petitions.hooks';
+import { useQueryParams } from '@heroes/base/presentation/hooks/query-params/query-params.hooks';
 
 //* Components
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -21,13 +22,28 @@ import { Heart } from 'lucide-react';
 export default function HomePage() {
 	//#region --------------------------------- Variables ---------------------------------
 
-	const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
+	const {
+		tab,
+		page,
+		limit,
+		category,
+		setTabParams,
+		setPageParams,
+		navigateToAll,
+		navigateToHeroes,
+		navigateToVillains,
+	} = useQueryParams();
 
-	const { data } = useQuery({
-		queryKey: ['findAllHeroesUseCase'],
-		queryFn: () => findAllHeroesUseCase(),
-		staleTime: 1000 * 60 * 1,
+	//#endregion
+
+	//#region --------------------------------- Methods ---------------------------------
+
+	const { data: heroesData } = useFindAllHeroesUseCase({
+		page: page,
+		limit: limit,
+		category: category,
 	});
+	const { data: summaryData } = useFindSummaryHeroesUseCase();
 
 	//#endregion
 
@@ -42,47 +58,42 @@ export default function HomePage() {
 			<Breadcrumb />
 			<Statistics />
 			<Tabs
-				value={activeTab}
+				value={tab}
 				className={style.__tabs}>
 				<TabsList className={style.__list}>
 					<TabsTrigger
 						value="all"
-						onClick={() => setActiveTab('all')}>
-						All Characters (16)
+						onClick={navigateToAll}>
+						All Characters ({summaryData?.totalHeroes ?? 0})
 					</TabsTrigger>
 					<TabsTrigger
 						className={style.__withIcon}
 						value="favorites"
-						onClick={() => setActiveTab('favorites')}>
+						onClick={() => setTabParams('favorites')}>
 						<Heart className="h-4 w-4" />
 						Favorites (3)
 					</TabsTrigger>
 					<TabsTrigger
 						value="heroes"
-						onClick={() => setActiveTab('heroes')}>
-						Heroes (12)
+						onClick={navigateToHeroes}>
+						Heroes ({summaryData?.heroCount ?? 0})
 					</TabsTrigger>
 					<TabsTrigger
 						value="villains"
-						onClick={() => setActiveTab('villains')}>
-						Villains (2)
+						onClick={navigateToVillains}>
+						Villains ({summaryData?.villainCount ?? 0})
 					</TabsTrigger>
 				</TabsList>
-				<TabsContent value="all">
-					<h2>All Heroes</h2>
-					{data?.heroes && <HeroesGrid heroes={data.heroes} />}
-				</TabsContent>
-				<TabsContent value="favorites">
-					<h2>Favorites</h2>
-				</TabsContent>
-				<TabsContent value="heroes">
-					<h2>Heroes</h2>
-				</TabsContent>
-				<TabsContent value="villains">
-					<h2>Villains</h2>
-				</TabsContent>
+				<TabsContent value="all">{heroesData?.heroes && <HeroesGrid heroes={heroesData.heroes} />}</TabsContent>
+				<TabsContent value="favorites"></TabsContent>
+				<TabsContent value="heroes">{heroesData?.heroes && <HeroesGrid heroes={heroesData.heroes} />}</TabsContent>
+				<TabsContent value="villains">{heroesData?.heroes && <HeroesGrid heroes={heroesData.heroes} />}</TabsContent>
 			</Tabs>
-			<Pagination totalPages={5} />
+			<Pagination
+				currentPage={page}
+				onClick={(number: number) => setPageParams(number)}
+				totalPages={heroesData?.pages ?? 1}
+			/>
 		</div>
 	);
 

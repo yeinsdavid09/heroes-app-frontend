@@ -1,9 +1,11 @@
-//* Interfaces
+//* Environments
 import { API_URL } from '@/app/environments/environment';
-import type { FindAllHeroes, Hero } from '../../../domain/interfaces/heroes.interfaces';
+
+//* Interfaces
+import type { FindAllHeroes, FindSummaryHeroes, Hero } from '../../../domain/interfaces/heroes.interfaces';
 
 //* Dtos
-import type { FindAllHeroesRes, HeroRes } from '../dtos/heroes.dto';
+import type { FindAllHeroesRes, FindSummaryHeroesRes, HeroRes } from '../dtos/heroes.dto';
 
 export class HeroesModelMappers {
 	//#region --------------------------------- Methods ---------------------------------
@@ -13,6 +15,16 @@ export class HeroesModelMappers {
 			total: data.total,
 			pages: data.pages,
 			heroes: data.heroes.map((hero) => HeroesModelMappers.toModel(hero)),
+		};
+	}
+
+	static toFindSummary(data: FindSummaryHeroesRes): FindSummaryHeroes {
+		return {
+			totalHeroes: data.totalHeroes,
+			strongestHero: HeroesModelMappers.toModel(data.strongestHero),
+			smartestHero: HeroesModelMappers.toModel(data.smartestHero),
+			heroCount: data.heroCount,
+			villainCount: data.villainCount,
 		};
 	}
 

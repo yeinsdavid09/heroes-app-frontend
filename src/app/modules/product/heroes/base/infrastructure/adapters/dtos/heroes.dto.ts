@@ -1,3 +1,5 @@
+//#region --------------------------------- Methods ---------------------------------
+
 export interface HeroRes {
 	id: string;
 	name: string;
@@ -22,3 +24,13 @@ export interface FindAllHeroesRes {
 	pages: number;
 	heroes: HeroRes[];
 }
+
+export interface FindSummaryHeroesRes {
+	totalHeroes: number;
+	strongestHero: HeroRes;
+	smartestHero: HeroRes;
+	heroCount: number;
+	villainCount: number;
+}
+
+//#endregion
