@@ -1,4 +1,6 @@
 import { RouterProvider } from 'react-router';
+//* Providers
+import { AppHttpProvider } from './App.http';
 
 //* Styles
 import './App.css';
@@ -7,7 +9,11 @@ import './App.css';
 import { appRoutes } from './App.routes';
 
 function App() {
-	return <RouterProvider router={appRoutes}></RouterProvider>;
+	return (
+		<AppHttpProvider>
+			<RouterProvider router={appRoutes}></RouterProvider>;
+		</AppHttpProvider>
+	);
 }
 
 export default App;

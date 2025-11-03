@@ -27,6 +27,10 @@ export const appRoutes = createBrowserRouter([
 				element: <LazyHomePage />,
 			},
 			{
+				path: 'heroes/:slug',
+				element: <LazyHomePage />,
+			},
+			{
 				path: 'search',
 				element: <LazySearchPage />,
 			},

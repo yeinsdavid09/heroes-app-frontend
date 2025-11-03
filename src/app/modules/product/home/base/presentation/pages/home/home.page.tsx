@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 //* Styles
 import style from './home.module.css';
+
+//* Services
+import { findAllHeroesUseCase } from '@heroes/base/application/use-cases/find-all/find-all.use-case';
 
 //* Components
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -18,6 +22,12 @@ export default function HomePage() {
 	//#region --------------------------------- Variables ---------------------------------
 
 	const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
+
+	const { data } = useQuery({
+		queryKey: ['findAllHeroesUseCase'],
+		queryFn: () => findAllHeroesUseCase(),
+		staleTime: 1000 * 60 * 1,
+	});
 
 	//#endregion
 
@@ -60,19 +70,16 @@ export default function HomePage() {
 				</TabsList>
 				<TabsContent value="all">
 					<h2>All Heroes</h2>
-					<HeroesGrid />
+					{data?.heroes && <HeroesGrid heroes={data.heroes} />}
 				</TabsContent>
 				<TabsContent value="favorites">
 					<h2>Favorites</h2>
-					<HeroesGrid />
 				</TabsContent>
 				<TabsContent value="heroes">
 					<h2>Heroes</h2>
-					<HeroesGrid />
 				</TabsContent>
 				<TabsContent value="villains">
 					<h2>Villains</h2>
-					<HeroesGrid />
 				</TabsContent>
 			</Tabs>
 			<Pagination totalPages={5} />

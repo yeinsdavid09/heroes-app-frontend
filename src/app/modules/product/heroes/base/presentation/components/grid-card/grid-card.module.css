@@ -33,8 +33,13 @@
 			.__statusDot {
 				@apply w-3
 				h-3
-				rounded-full
-				bg-green-500;
+				rounded-full;
+				&.__active {
+					@apply bg-green-500;
+				}
+				&.__inactive {
+					@apply bg-red-500;
+				}
 			}
 
 			.__statusBadge {
@@ -129,7 +134,7 @@
 	.__cardContent {
 		@apply space-y-4;
 
-		.__desc {
+		.__description {
 			@apply text-sm
 			text-gray-600
 			line-clamp-2;
