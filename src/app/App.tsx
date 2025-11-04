@@ -11,7 +11,7 @@ import { appRoutes } from './App.routes';
 function App() {
 	return (
 		<AppHttpProvider>
-			<RouterProvider router={appRoutes}></RouterProvider>;
+			<RouterProvider router={appRoutes}></RouterProvider>
 		</AppHttpProvider>
 	);
 }

@@ -7,6 +7,7 @@ import { LayoutPage } from './modules/layout/base/presentation/page/layout.page'
 //* Lazy loading
 const LazyHomePage = lazy(() => import('@home/base/presentation/pages/home/home.page'));
 const LazySearchPage = lazy(() => import('@home/base/presentation/pages/search/search.page'));
+const LazyHeroPage = lazy(() => import('@heroes/base/presentation/pages/hero/hero.page'));
 
 export const appRoutes = createBrowserRouter([
 	{
@@ -28,7 +29,7 @@ export const appRoutes = createBrowserRouter([
 			},
 			{
 				path: 'heroes/:slug',
-				element: <LazyHomePage />,
+				element: <LazyHeroPage />,
 			},
 			{
 				path: 'search',
